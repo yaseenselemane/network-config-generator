@@ -1,0 +1,44 @@
+! Set these by hand first. Passwords do not belong in a file like this:
+!   enable secret <password>
+!   username <name> secret <password>
+!   crypto key generate rsa modulus 2048
+hostname R1
+ip domain-name office.example
+no ip domain-lookup
+service password-encryption
+no ip http server
+ip ssh version 2
+banner motd #Authorised access only#
+access-list 10 permit 192.168.20.0 0.0.0.255
+line con 0
+ exec-timeout 5 0
+ login local
+line vty 0 15
+ access-class 10 in
+ exec-timeout 5 0
+ login local
+ transport input ssh
+interface g0/1
+ description Trunk to switches
+ no shutdown
+interface g0/1.10
+ description SALES
+ encapsulation dot1Q 10
+ ip address 192.168.10.1 255.255.255.0
+interface g0/1.20
+ description IT
+ encapsulation dot1Q 20
+ ip address 192.168.20.1 255.255.255.0
+interface g0/1.30
+ description GUEST
+ encapsulation dot1Q 30
+ ip address 192.168.30.1 255.255.255.0
+ip dhcp excluded-address 192.168.10.1 192.168.10.9
+ip dhcp pool SALES
+ network 192.168.10.0 255.255.255.0
+ default-router 192.168.10.1
+ip dhcp excluded-address 192.168.30.1 192.168.30.9
+ip dhcp pool GUEST
+ network 192.168.30.0 255.255.255.0
+ default-router 192.168.30.1
+end

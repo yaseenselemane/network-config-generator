@@ -1,0 +1,14 @@
+{
+  "domain": "office.example",
+  "management_vlan": 20,
+  "vlans": [
+    {"id": 10, "name": "SALES", "subnet": "192.168.10.0/24", "dhcp": true},
+    {"id": 20, "name": "IT", "subnet": "192.168.20.0/24"},
+    {"id": 30, "name": "GUEST", "subnet": "192.168.30.0/24", "dhcp": true}
+  ],
+  "router": {"hostname": "R1", "lan_interface": "g0/1"},
+  "switches": [
+    {"hostname": "SW1", "ports": 24, "trunks": ["fa0/1", "fa0/2"], "access": {"fa0/3": 10, "fa0/4": 20, "fa0/5": 20}},
+    {"hostname": "SW2", "ports": 24, "trunks": ["fa0/1"], "access": {"fa0/2": 10, "fa0/3": 30}}
+  ]
+}
